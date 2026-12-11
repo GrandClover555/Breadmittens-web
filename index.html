@@ -1160,7 +1160,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const cleanLine=v=>String(v??'').replace(/[\r\n\t]+/g,' ').trim();
 const rp=n=>'Rp '+Math.max(0,Number(n)||0).toLocaleString('id-ID');
-const isSafeImg=u=>typeof u==='string'&&(/^(data:image\/(png|jpeg|jpg|webp|gif);base64,[a-zA-Z0-9+/=]+)$/.test(u)||/^https:\/\/[^\s"'<>]+$/i.test(u));
+const isSafeImg=u=>typeof u==='string'&&(/^(data:image\/(png|jpeg|jpg|webp|gif);base64,[a-zA-Z0-9+/=]+)$/.test(u)||/^https:\/\/[^\s"'<>]+$/i.test(u)||/^images\/[a-zA-Z0-9_-]+\.(png|jpe?g|webp|gif)$/i.test(u));
 const todayLocal=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const tomorrowLocal=()=>{const d=new Date(Date.now()+86400000);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
