@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breadmittens — Roti & Kue Panggang Hangat Setiap Hari</title>
+<meta name="description" content="Roti dan kue Breadmittens dipanggang sejak subuh dengan mentega asli, dikemas hangat, dan siap diantar atau diambil di toko.">
+<meta property="og:title" content="Breadmittens — Roti & Kue Panggang Hangat">
+<meta property="og:description" content="Croissant butter, roti tawar susu, baguette bawang, dan kue manis yang dipanggang hangat setiap subuh.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ffdf8a'/%3E%3Cpath d='M28 84V44c0-20 10-30 22-30s22 12 22 30v40z' fill='%23e63b2e' stroke='%232b1a12' stroke-width='5'/%3E%3Crect x='24' y='68' width='52' height='18' rx='5' fill='%23fff1cf' stroke='%232b1a12' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap">
+
+<noscript><style>#splash{display:none!important}</style></noscript>
+
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="splash" class="splash" aria-hidden="true"><div class="sp-water sp-back"><svg class="sp-wave" viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 T1500 30 T1800 30 T2100 30 T2400 30 V60 H0Z" fill="currentColor"/></svg><div class="sp-fill"></div></div><div class="sp-water sp-front"><svg class="sp-wave" viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 T1500 30 T1800 30 T2100 30 T2400 30 V60 H0Z" fill="currentColor"/></svg><div class="sp-fill"></div></div><div class="sp-bubbles" id="spBub"></div><div class="sp-stage"><div class="sp-row" id="spRow"><div class="sp-mw" id="spMw"><div class="sp-mitt" id="spMitt"><svg class="mitt" viewBox="0 0 120 140" stroke="#2b1a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Maskot Mitty"><path d="M34 128V64C34 30 48 12 66 12C86 12 98 32 98 62V128Z" fill="#e63b2e"/><path d="M36 94C16 92 8 76 16 62C22 54 32 58 36 68" fill="#e63b2e"/><path d="M48 30C60 22 76 24 86 34" fill="none" stroke="#fff1cf" stroke-dasharray="4 6"/><rect x="30" y="104" width="72" height="26" rx="6" fill="#fff1cf"/><path d="M42 104v26M54 104v26M66 104v26M78 104v26M90 104v26" fill="none"/><g class="eyes-idle"><ellipse class="eye" cx="58" cy="60" rx="5" ry="6.5" fill="#2b1a12"/><ellipse class="eye" cx="82" cy="60" rx="5" ry="6.5" fill="#2b1a12"/></g><g class="eyes-happy" style="display:none"><path d="M52 62Q58 53 64 62" fill="none" stroke="#2b1a12" stroke-width="4"/><path d="M76 62Q82 53 88 62" fill="none" stroke="#2b1a12" stroke-width="4"/></g><path class="mouth-idle" d="M58 74Q70 88 82 74" fill="none"/><path class="mouth-smile" d="M54 71Q70 94 86 71" fill="none" stroke-width="4.5" style="display:none"/><path class="mouth-d" d="M57 72H83Q83 92 70 92Q57 92 57 72Z" fill="#7a2d1c" stroke="#2b1a12" stroke-width="3.5" style="display:none"/><circle class="cheek" cx="50" cy="72" r="5" fill="#ff9a8a"/><circle class="cheek" cx="90" cy="72" r="5" fill="#ff9a8a"/></svg></div></div><div class="sp-title" id="spTitle"></div></div></div><div class="sp-hint">Klik atau ketuk di mana saja untuk lewati</div></div>
+<button class="ib sp-snd" id="spSnd" type="button" hidden aria-pressed="true" aria-label="Matikan musik" title="Musik">🔊</button>
+
+<noscript>
+  <div class="noscript-bar">JavaScript diperlukan untuk menampilkan etalase, keranjang, dan sistem pemesanan Breadmittens. Mohon aktifkan JavaScript di browser Anda.</div>
+</noscript>
+
+<button class="menu-fab" id="menuFab"><span class="dots">⋮</span><span>Menu</span></button><div class="menu-sheet" id="mainMenuSheet" hidden><div class="ms-scrim" data-menu-close></div><div class="ms-panel"><div class="ms-head"><b>Menu</b><button class="x" data-menu-close>×</button></div><button class="ms-link" data-goto="menu">🥐 Etalase</button><button class="ms-link" data-goto="tentang">🏠 Tentang</button><button class="ms-link" data-goto="kontak">📍 Kontak</button><button class="ms-link" id="menuStatusBtn">📦 Cek Pesanan</button></div></div><header class="hdr" id="siteHeader">
+  <div class="wrap bar">
+    <a class="logo" href="#home"><span data-mitt class="lm"></span><span id="brandNameText">Breadmittens</span></a>
+    <nav id="nav" aria-label="Navigasi utama">
+      <a href="#menu">Etalase</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+      <a href="#lacak" id="navTrackLink">Cek Pesanan</a>
+    </nav>
+    <div class="act">
+      <button class="ib" id="themeBtn" type="button" aria-label="Ganti tema tampilan" title="Ganti tema" style="width:42px;padding:0;justify-content:center">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="ib" id="accountBtn" type="button" aria-label="Masuk atau akun saya">👤 <span id="accountBtnLabel">Masuk</span></button>
+      <button class="ib" id="cartBtn" type="button" aria-label="Buka keranjang">🛒 <span class="cart-txt">Keranjang</span> <b id="cartN">0</b></button>
+      <button id="burger" class="ib burger" type="button" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="siteMain">
+  <section id="home" style="padding-top:0">
+    <div class="wrap hero-in">
+      <div>
+        <div class="pill-row">
+          <div class="status-pill" id="storeStatusPill"><span class="dot" id="storeStatusDot"></span><span id="storeStatusText">Memeriksa jam buka...</span></div>
+          <div class="oven-pill" id="ovenBatchPill" title="Jadwal keluar oven hangat berikutnya">🔥 <span id="ovenCountdownText">Oven: memuat...</span></div>
+        </div>
+        <h1 id="heroTitle">Hangat seperti sarung tangan, <span class="hero-hl">lembut seperti roti</span></h1>
+        <p class="hero-sub" id="heroSub">Roti dan kue Breadmittens dipanggang sejak subuh, dikemas hangat, lalu diantar ke mejamu.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#menu">Lihat etalase</a>
+          <a class="btn ghost" href="#tentang">Cerita kami</a>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true">
+        <span data-mitt></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="track" id="marqueeTrack">
+      <span>ROTI HANGAT ✦ DIPANGGANG SUBUH ✦ DIKEMAS HANGAT ✦ BREADMITTENS ✦ </span>
+      <span>ROTI HANGAT ✦ DIPANGGANG SUBUH ✦ DIKEMAS HANGAT ✦ BREADMITTENS ✦ </span>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="menuTitle">Etalase hari ini</h2>
+        <p id="menuSub">Ketuk roti untuk melihat detailnya, atau tekan Tambah untuk langsung memasukkannya ke keranjang.</p>
+      </div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Cari roti, bahan, atau kategori..." aria-label="Cari menu" autocomplete="off">
+        <div class="sort-dd" id="sortWrap">
+          <button type="button" class="sort-btn" id="sort" aria-haspopup="listbox" aria-expanded="false" aria-label="Urutkan menu">
+            <span id="sortLabel">Urutan bawaan</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="sort-menu" id="sortMenu" role="listbox" aria-label="Pilihan urutan menu" hidden>
+            <button type="button" class="sort-opt" role="option" data-val="default" aria-selected="true">Urutan bawaan</button>
+            <button type="button" class="sort-opt" role="option" data-val="asc" aria-selected="false">Harga termurah</button>
+            <button type="button" class="sort-opt" role="option" data-val="desc" aria-selected="false">Harga termahal</button>
+          </div>
+        </div>
+      </div>
+      <div class="hampers-banner" id="hampersBanner">
+        <div>
+          <h3 style="font-size:1.45rem">🎁 Racik Kotak Hampers Sendiri</h3>
+          <p style="margin:.2rem 0 0;font-size:.88rem">Pilih isi 4 atau 6 roti favorit, tulis kartu ucapan, dan dapatkan <b>diskon bundling 10%</b>!</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <button class="btn sm" type="button" id="openHampersBtn">Buat Kotak Hampers</button>
+          <button class="btn ghost sm" type="button" id="openCateringBtn">🎉 Kalkulator Acara</button>
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter kategori etalase"></div>
+      <div class="grid" id="grid"></div>
+      <p id="none" class="muted" hidden>Tidak ada menu yang cocok. Coba kata kunci atau kategori lain.</p>
+      <div id="recentWrap" class="recent-strip" hidden>
+        <b style="font-size:.88rem">👀 Terakhir Dilihat</b>
+        <div id="recentRow" class="recent-row"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tentang">
+    <div class="wrap">
+      <div class="head"><h2 id="aboutTitle">Dipanggang pelan, dibungkus hangat</h2></div>
+      <div class="notes" id="aboutNotes"></div>
+      <div class="faq-wrap" id="faqWrap">
+        <h3 style="font-size:1.75rem;margin-top:.6rem">Pertanyaan Umum &amp; Tips Simpan Roti</h3>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Berapa lama roti dan croissant Breadmittens bertahan?</span><span>+</span></button>
+          <div class="faq-a" hidden>Karena tanpa pengawet buatan, croissant dan pastry paling nikmat di hari yang sama (tahan 2 hari di wadah kedap udara), sedangkan roti tawar tahan 3–4 hari di suhu ruang atau hingga 2 minggu di freezer.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Bagaimana cara menghangatkan ulang agar tetap renyah?</span><span>+</span></button>
+          <div class="faq-a" hidden>Panggang sebentar di oven atau airfryer bersuhu 160°C selama 3–4 menit (hindari microwave agar kulit croissant tidak lembek).</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Apakah tersedia gratis ongkir dan pesanan jumlah besar?</span><span>+</span></button>
+          <div class="faq-a" hidden>Belanja minimal Rp 150.000 otomatis mendapatkan gratis ongkir dalam kota! Untuk pesanan acara lebih dari 20 buah, silakan pesan minimal H-1 agar kami bisa menyiapkan adonan khusus.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="wrap">
+      <div class="head"><h2 id="contactTitle">Mampir, ovennya masih hangat</h2></div>
+      <div class="contact">
+        <div class="info">
+          <div class="info-row"><b>Toko</b><span id="infoAddress">Jl. Merdeka No. 88, Palembang</span></div>
+          <div class="info-row"><b>Jam buka</b><span id="infoHours">Setiap hari, 06.00 sampai 20.00 WIB</span></div>
+          <div class="info-row"><b>Email</b><span id="infoEmail">hello@breadmittens.id</span></div>
+          <div class="info-row"><b>Pesan antar &amp; H-1</b><span id="infoDelivery">Pesanan sebelum jam 10.00 diantar hari yang sama. Pesanan lebih dari 20 buah dipesan H-1.</span></div>
+        </div>
+        <div class="info">
+          <h3 style="font-size:1.55rem">Kirim Pertanyaan / Inquiry</h3>
+          <p class="muted" style="margin:0;font-size:.9rem">Butuh pesanan acara khusus atau tanya stok? Kirim pesan langsung ke admin.</p>
+          <form id="inqForm" class="inq-form" novalidate>
+            <label>Nama<input name="nama" required maxlength="60" placeholder="Nama lengkap" autocomplete="name"></label>
+            <label>Nomor WhatsApp / Email<input name="kontak" required maxlength="60" placeholder="0812... atau email"></label>
+            <label>Pesan / Pertanyaan<textarea name="pesan" rows="3" required maxlength="400" placeholder="Tulis pertanyaan atau kebutuhan pesananmu..."></textarea></label>
+            <p class="err-msg" id="inqErr" hidden></p>
+            <button class="btn sm" type="submit" style="width:max-content">Kirim Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="siteFooter">
+  <div class="wrap">
+    <span id="footerCopy">© 2026 Breadmittens. Dipanggang hangat setiap hari.</span>
+    <div class="foot-actions">
+      <span>Dipanggang segar setiap subuh · Palembang</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Drawer Keranjang & Checkout -->
+<div id="drawer" class="layer drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="dh"><h3 id="drawerTitle">Keranjang</h3><button class="x" type="button" data-close aria-label="Tutup keranjang">×</button></div>
+    <ul id="cartList" class="clist"></ul>
+    <form id="co" class="co" hidden novalidate>
+      <div id="coRulesBox" class="rule-box" hidden></div>
+      <label>Nama Pemesan<input name="nama" required maxlength="60" autocomplete="name" placeholder="Contoh: Rina Putri"></label>
+      <label>Nomor WhatsApp<input name="telepon" type="tel" required maxlength="18" autocomplete="tel" placeholder="Contoh: 081234567890"></label>
+      <input type="hidden" name="metode" id="metode" value="Antar ke alamat"><div class="pay-field"><div class="pay-field-head"><b>Metode Pembayaran</b></div><div class="pay-cats"><button type="button" class="pay-cat" data-pay-cat="bank">🏦 Transfer Bank<small>BCA · Mandiri · BRI · BNI</small></button><button type="button" class="pay-cat active" data-pay-cat="qris"><span class="brand-logo qris mini">QRIS</span>QRIS<small>Scan semua bank</small></button><button type="button" class="pay-cat" data-pay-cat="ewallet">👛 E-Wallet<small>GoPay · OVO · DANA</small></button><button type="button" class="pay-cat" data-pay-cat="cod">💵 COD<small>Bayar di tempat</small></button></div><div class="pay-panel" data-pay-panel="bank" hidden><label class="pay-opt"><input type="radio" name="pembayaran" value="Transfer Bank - BCA"><span class="brand-logo bca">BCA</span>Bank BCA</label><label class="pay-opt"><input type="radio" name="pembayaran" value="Transfer Bank - Mandiri"><span class="brand-logo mandiri">mandiri</span>Bank Mandiri</label><label class="pay-opt"><input type="radio" name="pembayaran" value="Transfer Bank - BRI"><span class="brand-logo bri">BRI</span>Bank BRI</label><label class="pay-opt"><input type="radio" name="pembayaran" value="Transfer Bank - BNI"><span class="brand-logo bni">BNI</span>Bank BNI</label></div><div class="pay-panel" data-pay-panel="qris"><label class="pay-opt"><input type="radio" name="pembayaran" value="QRIS" checked><span class="brand-logo qris">QRIS</span>QRIS semua bank &amp; e-wallet</label></div><div class="pay-panel" data-pay-panel="ewallet" hidden><label class="pay-opt"><input type="radio" name="pembayaran" value="E-Wallet - GoPay"><span class="brand-logo gopay">gopay</span>GoPay</label><label class="pay-opt"><input type="radio" name="pembayaran" value="E-Wallet - OVO"><span class="brand-logo ovo">OVO</span>OVO</label><label class="pay-opt"><input type="radio" name="pembayaran" value="E-Wallet - DANA"><span class="brand-logo dana">DANA</span>DANA</label><label class="pay-opt"><input type="radio" name="pembayaran" value="E-Wallet - ShopeePay"><span class="brand-logo spay">ShopeePay</span>ShopeePay</label><label class="pay-opt"><input type="radio" name="pembayaran" value="E-Wallet - LinkAja"><span class="brand-logo linkaja">LinkAja</span>LinkAja</label></div><div class="pay-panel" data-pay-panel="cod" hidden><label class="pay-opt"><input type="radio" name="pembayaran" value="COD (Bayar di Tempat)"><span class="brand-logo cod">💵</span>COD</label></div></div><div id="payInfo" class="pay-info"></div>
+<label id="zonaWrap">Zona Pengantaran (Gratis ongkir ≥ Rp 150rb)
+        <select name="zona" id="zonaSelect">
+          <option value="8000">Jakarta Pusat / Sekitar Toko (Rp 8.000)</option>
+          <option value="15000">Jakarta Selatan / Barat / Timur / Utara (Rp 15.000)</option>
+          <option value="25000">Bodetabek Same-Day (Rp 25.000)</option>
+        </select>
+      </label>
+      <label id="almt">Alamat lengkap<textarea name="alamat" rows="3" maxlength="250" autocomplete="street-address" placeholder="Jalan, nomor rumah, patokan..."></textarea></label>
+      <label id="jadwalWrap">Jadwal Pengantaran<input name="jadwal" type="date" id="jadwalDate"></label>
+      <label>Catatan (opsional)<textarea name="catatan" rows="2" maxlength="200" placeholder="Contoh: tanpa kacang, potong roti tawar"></textarea></label>
+      <div style="display:grid;gap:.3rem">
+        <span style="font-weight:700;font-size:.86rem">Kode Promo / Voucher</span>
+        <div class="promo-row">
+          <input id="promoInput" type="text" maxlength="20" placeholder="Coba: SUBUH10 atau HANGAT5K" style="text-transform:uppercase">
+          <button class="btn ghost sm" type="button" id="applyPromoBtn">Pakai</button>
+        </div>
+        <span id="promoStatus" style="font-size:.8rem;font-weight:600" hidden></span>
+      </div>
+      <p class="err-msg" id="coErr" hidden></p>
+      <div id="coShipRow" style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:600" hidden><span>Ongkos Kirim</span><span id="coShipVal">Rp 0</span></div>
+      <div id="coDiscRow" style="display:flex;justify-content:space-between;font-size:.9rem;color:#1f7a3e;font-weight:700" hidden><span>Diskon Promo</span><span id="coDiscVal">-Rp 0</span></div>
+      <div class="tot"><span>Total</span><b id="coTotal">Rp 0</b></div>
+      <button class="btn" type="submit">Buat Pesanan &amp; Kirim WhatsApp</button>
+      <button class="btn ghost" type="button" id="coBack">Kembali ke keranjang</button>
+    </form>
+    <div id="xsellBox" class="xsell" hidden>
+      <b style="font-size:.82rem">☕ Teman Hangat (Tambah cepat):</b>
+      <div id="xsellList" class="xsell-list"></div>
+    </div>
+    <div class="df">
+      <div id="cartRuleWarn" class="rule-box warn" hidden></div>
+      <div class="tot"><span>Total</span><b id="total">Rp 0</b></div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:.5rem">
+        <button id="toCo" class="btn" type="button" disabled>Lanjut ke checkout</button>
+        <button id="shareCartBtn" class="btn ghost" type="button" title="Bagikan tautan keranjang untuk patungan" aria-label="Bagikan tautan keranjang">🔗</button>
+      </div>
+      <p class="small muted">Pesanan dicatat dengan nomor resi otomatis dan dikirim ke WhatsApp toko.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Detail Produk -->
+<div id="modal" class="layer modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel"><button class="x" type="button" data-close aria-label="Tutup detail">×</button><div id="mBody" style="display:contents"></div></div>
+</div>
+
+<!-- Modal Bukti Pesanan -->
+<div id="receiptModal" class="layer modal narrow" role="dialog" aria-modal="true" aria-labelledby="recTitle" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <button class="x" type="button" data-close aria-label="Tutup bukti pesanan" style="position:absolute;top:.7rem;right:.7rem">×</button>
+    <h3 id="recTitle" style="font-size:1.7rem;padding-right:2.5rem">Pesanan Tercatat!</h3>
+    <div id="recBody" style="display:grid;gap:.6rem;font-size:.92rem"></div>
+    <div class="no-print" style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem">
+      <a id="recWaBtn" class="btn sm" href="#" target="_blank" rel="noopener">Buka WhatsApp</a>
+      <button id="recCopyBtn" class="btn ghost sm" type="button">Salin Teks Pesanan</button>
+      <button id="recPrintBtn" class="btn ghost sm" type="button">🖨️ Cetak Struk</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Masuk / Daftar Pengunjung & Akun -->
+<div id="loginModal" class="layer modal narrow" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <button class="x" type="button" data-close aria-label="Tutup halaman masuk" style="position:absolute;top:.7rem;right:.7rem">×</button>
+    <h3 id="loginTitle" style="font-size:1.75rem;padding-right:2.4rem">Akun Breadmittens</h3>
+    <div style="display:flex;gap:.45rem" role="tablist" aria-label="Pilih masuk atau daftar">
+      <button class="tab-btn" type="button" id="authTabLogin" aria-selected="true">Masuk</button>
+      <button class="tab-btn" type="button" id="authTabReg" aria-selected="false">Daftar Akun</button>
+    </div>
+    <form id="loginForm" style="display:grid;gap:.75rem" novalidate>
+      <label style="display:grid;gap:.25rem;font-weight:700;font-size:.86rem">Username atau Email<input class="fctl" name="user" required autocomplete="username" placeholder="rina@email.com atau username"></label>
+      <label style="display:grid;gap:.25rem;font-weight:700;font-size:.86rem">Password<input class="fctl" name="pass" type="password" required autocomplete="current-password" placeholder="Masukkan password"></label>
+      <p class="err-msg" id="loginErr" hidden></p>
+      <button class="btn" type="submit">Masuk</button>
+    </form>
+    <form id="regForm" style="display:grid;gap:.7rem" hidden novalidate>
+      <label style="display:grid;gap:.25rem;font-weight:700;font-size:.86rem">Nama Lengkap<input class="fctl" name="name" required maxlength="60" autocomplete="name" placeholder="Contoh: Rina Putri"></label>
+      <label style="display:grid;gap:.25rem;font-weight:700;font-size:.86rem">Nomor WhatsApp<input class="fctl" name="phone" type="tel" required maxlength="18" autocomplete="tel" placeholder="081234567890"></label>
+      <label style="display:grid;gap:.25rem;font-weight:700;font-size:.86rem">Email / Username<input class="fctl" name="user" required maxlength="60" autocomplete="username" placeholder="rina@email.com"></label>
+      <label style="display:grid;gap:.25rem;font-weight:700;font-size:.86rem">Password (min. 6 karakter)<input class="fctl" name="pass" type="password" required minlength="6" autocomplete="new-password" placeholder="Buat password"></label>
+      <p class="err-msg" id="regErr" hidden></p>
+      <button class="btn" type="submit">Buat Akun</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Profil & Riwayat Pesanan Pengunjung -->
+<div id="accountModal" class="layer modal narrow" role="dialog" aria-modal="true" aria-labelledby="accTitle" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <button class="x" type="button" data-close aria-label="Tutup profil akun" style="position:absolute;top:.7rem;right:.7rem">×</button>
+    <h3 id="accTitle" style="font-size:1.7rem;padding-right:2.4rem">Akun Saya</h3>
+    <div id="accBody" style="display:grid;gap:.8rem;font-size:.9rem"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.2rem">
+      <button class="btn sm" type="button" id="accOpenCmsBtn" hidden>Buka CMS Admin</button>
+      <button class="btn ghost sm" type="button" id="accLogoutBtn">Keluar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Dashboard Admin / CMS -->
+<div id="adminModal" class="layer modal wide" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="admin-head">
+      <div>
+        <h3 id="adminTitle" style="font-size:1.6rem">Breadmittens CMS</h3>
+        <span style="font-size:.82rem;font-weight:600">Kelola Konten, Produk, Gambar, Pesanan &amp; Backup</span>
+      </div>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <button class="btn ghost sm" type="button" id="adminLogoutBtn">Keluar</button>
+        <button class="x" type="button" data-close aria-label="Tutup CMS">×</button>
+      </div>
+    </div>
+    <div class="admin-tabs" role="tablist" aria-label="Menu Admin CMS">
+      <button class="tab-btn" type="button" role="tab" data-tab="overview" aria-selected="true">Ringkasan &amp; Panduan</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="products" aria-selected="false">Kelola Produk</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="cms" aria-selected="false">Edit Teks &amp; Gambar</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="inquiries" aria-selected="false">Pesanan &amp; Inquiry</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="kitchen" aria-selected="false">Rekap Dapur</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="backup" aria-selected="false">Backup &amp; Source Code</button>
+    </div>
+    <div class="admin-body" id="adminBody"></div>
+  </div>
+</div>
+
+<!-- Modal Racik Kotak Hampers -->
+<div id="hampersModal" class="layer modal wide" role="dialog" aria-modal="true" aria-labelledby="hampTitle" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" style="max-width:46rem">
+    <div class="admin-head">
+      <div>
+        <h3 id="hampTitle" style="font-size:1.55rem">🎁 Racik Kotak Hampers</h3>
+        <span style="font-size:.82rem;font-weight:600">Pilih ukuran kotak, isi slot roti, dan nikmati diskon 10%</span>
+      </div>
+      <button class="x" type="button" data-close aria-label="Tutup pembuat hampers">×</button>
+    </div>
+    <div class="admin-body">
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="tab-btn" type="button" id="hSize4" aria-selected="true">Kotak Isi 4</button>
+        <button class="tab-btn" type="button" id="hSize6" aria-selected="false">Kotak Isi 6</button>
+      </div>
+      <div class="hampers-slots" id="hSlots"></div>
+      <div>
+        <b style="font-size:.86rem">Ketuk menu untuk mengisi slot kosong:</b>
+        <div class="hpicker" id="hPicker"></div>
+      </div>
+      <label style="display:grid;gap:.25rem;font-weight:700;font-size:.86rem">Kartu Ucapan (opsional)
+        <input class="fctl" id="hNote" maxlength="140" placeholder="Contoh: Selamat ulang tahun! Semoga harimu hangat.">
+      </label>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding-top:.4rem;border-top:2px solid var(--soft-line)">
+        <div>
+          <span class="muted" style="font-size:.82rem;text-decoration:line-through" id="hOrigPrice">Rp 0</span>
+          <b style="font-size:1.25rem;display:block;color:var(--red)" id="hFinalPrice">Rp 0</b>
+        </div>
+        <button class="btn sm" type="button" id="hAddCartBtn" disabled>Lengkapi Slot Kotak</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Kalkulator Porsi Acara (Catering Estimator) -->
+<div id="cateringModal" class="layer modal wide" role="dialog" aria-modal="true" aria-labelledby="catTitle" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" style="max-width:42rem">
+    <div class="admin-head">
+      <div>
+        <h3 id="catTitle" style="font-size:1.5rem">🎉 Kalkulator Porsi Acara</h3>
+        <span style="font-size:.82rem;font-weight:600">Hitung otomatis kebutuhan roti untuk meeting, ulang tahun, atau arisan</span>
+      </div>
+      <button class="x" type="button" data-close aria-label="Tutup kalkulator acara">×</button>
+    </div>
+    <div class="admin-body">
+      <div class="form-grid two">
+        <label>Jumlah Tamu (orang)<input class="fctl" id="catGuests" type="number" min="5" max="300" value="20"></label>
+        <label>Jenis Acara
+          <select class="fctl" id="catType">
+            <option value="meeting">Meeting Kantor (1.5 porsi/orang)</option>
+            <option value="party">Ulang Tahun / Arisan (2 porsi/orang)</option>
+            <option value="snack">Coffee Break Ringan (1 porsi/orang)</option>
+          </select>
+        </label>
+      </div>
+      <div id="catPlan" class="admin-box"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem">
+        <span class="muted" style="font-size:.82rem">Pesanan &gt; 20 buah otomatis dijadwalkan H-1.</span>
+        <button class="btn sm" type="button" id="catAddAllBtn">Masukkan Paket ke Keranjang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Lacak Resi Pesanan -->
+<div id="trackModal" class="layer modal narrow" role="dialog" aria-modal="true" aria-labelledby="trackTitle" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <button class="x" type="button" data-close aria-label="Tutup lacak resi" style="position:absolute;top:.7rem;right:.7rem">×</button>
+    <h3 id="trackTitle" style="font-size:1.65rem;padding-right:2.4rem">🔍 Lacak Pesanan</h3>
+    <p class="muted" style="margin:0;font-size:.88rem">Masukkan nomor resi (contoh: <code>BM-20261209-1234</code>) untuk melihat status terbaru.</p>
+    <form id="trackForm" style="display:flex;gap:.5rem" novalidate>
+      <input class="fctl" id="trackInput" required placeholder="BM-..." style="text-transform:uppercase">
+      <button class="btn sm" type="submit">Cek</button>
+    </form>
+    <div id="trackResult" style="font-size:.9rem"></div>
+  </div>
+</div>
+
+<div id="payConfirmModal" class="layer modal narrow" hidden><div class="scrim" data-close></div><div class="panel"><div class="admin-head"><div><h3>Konfirmasi Pembayaran</h3></div><button class="x" data-close>×</button></div><div class="admin-body payc-wrap"><div class="payc-total"><span>Total</span><b id="paycTotal">Rp 0</b></div><div id="paycBody"></div><div class="payc-actions"><button class="btn ghost sm" data-close>← Kembali</button><button class="btn sm" id="paycConfirmBtn">✓ Confirm Pesanan</button></div></div></div></div><div id="procOverlay" class="proc-layer" hidden><div class="proc-card"><div class="proc-stage"><span class="proc-mitt" id="procMitt"></span><span class="proc-bread"></span></div><h3>Pesanan sedang diproses...</h3><div class="proc-dots"><i></i><i></i><i></i></div></div></div><div id="orderSuccessModal" class="layer modal narrow" hidden><div class="scrim"></div><div class="panel"><div class="admin-body success-card"><div class="success-badge">✓</div><h3>Pesanan Berhasil Dibuat!</h3><div class="success-meta"><div><b>Nomor:</b> <span id="osOrderId">-</span></div><div><b>Total:</b> <span id="osTotal">Rp 0</span></div><div><b>Pembayaran:</b> <span id="osPay">-</span></div></div><div class="success-actions"><button class="btn sm" id="osTrackBtn">🔍 Lihat Pesanan</button><button class="btn ghost sm" id="osHomeBtn">🏠 Ke Menu Utama</button><a class="btn ghost sm" id="osChatBtn" href="#" target="_blank">💬 Chat Penjual</a></div></div></div></div><div id="statusModal" class="layer modal narrow status-panel" hidden><div class="scrim" data-close></div><div class="panel" style="max-width:44rem"><div class="admin-head"><div><h3>Cek Pesanan</h3></div><button class="x" data-close>×</button></div><div class="admin-body"><div id="statusBody"></div></div></div></div>
+<div id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+<script src="./js/products.js"></script>
+<script src="./js/app.js"></script>
+<script src="./js/sound.js"></script>
+<script src="./js/ui-polish.js"></script>
+
+</body>
+</html>
