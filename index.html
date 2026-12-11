@@ -64,7 +64,7 @@
 html{
   scroll-behavior:smooth;
   scroll-padding-top:calc(4.4rem + env(safe-area-inset-top,0px));
-  font-size:clamp(15px,calc(14px + .25vw),18px);
+  font-size:clamp(16px,calc(15.5px + .35vw),20px);
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html.lock,html.lock body{overflow:hidden}
@@ -83,7 +83,7 @@ a{color:inherit}
 button,input,select,textarea{font-family:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.wrap{width:min(74rem,100% - 2rem);margin-inline:auto}
+.wrap{width:min(82rem,100% - 2rem);margin-inline:auto}
 .muted{color:var(--muted)}
 
 /* Noscript fallback */
@@ -1271,7 +1271,7 @@ if(!cms.rules)cms.rules=clone(DEFAULT_CMS.rules);
 if(!Array.isArray(cms.promos))cms.promos=clone(DEFAULT_CMS.promos);
 if(!Array.isArray(cms.ovenBatches))cms.ovenBatches=clone(DEFAULT_CMS.ovenBatches);
 // One-time menu migration: replace the starter catalog with the 19 Breadmittens menu items.
-try{if(localStorage.getItem('bm_menu_assets_v24')!=='1'){cms.products=clone(BREADMITTENS_MENU_V19);saveJSON(KEYS.CMS,cms);localStorage.setItem('bm_menu_assets_v24','1');}}catch(e){cms.products=clone(BREADMITTENS_MENU_V19)}
+try{if(localStorage.getItem('bm_menu_assets_v25')!=='1'){cms.products=clone(BREADMITTENS_MENU_V19);saveJSON(KEYS.CMS,cms);localStorage.setItem('bm_menu_assets_v25','1');}}catch(e){cms.products=clone(BREADMITTENS_MENU_V19)}
 let inquiries=loadJSON(KEYS.INQ,[]);
 if(!Array.isArray(inquiries))inquiries=[];
 const DEFAULT_REVIEWS={
